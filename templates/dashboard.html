@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">Dashboard</h3>
+
+<div class="mb-3">
+    <a href="/create_project" class="btn btn-primary">+ Project</a>
+    <a href="/create_task" class="btn btn-success">+ Task</a>
+</div>
+
+<div class="row">
+    {% for task in tasks %}
+
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-body">
+                <h5>{{task.title}}</h5>
+
+                {% if task.status == "todo" %}
+                    <span class="badge bg-danger">Todo</span>
+                {% elif task.status == "in_progress" %}
+                    <span class="badge bg-warning text-dark">In Progress</span>
+                {% else %}
+                    <span class="badge bg-success">Done</span>
+                {% endif %}
+
+                <div class="mt-3">
+                    <a href="/update_task/{{task.id}}" class="btn btn-sm btn-dark">Update</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4 shadow">
+    <h4>Create Task</h4>
+
+    <form method="POST">
+
+        <input name="title" class="form-control mb-2" placeholder="Task Title">
+
+        <select name="assigned_to" class="form-select mb-2">
+            {% for user in users %}
+            <option value="{{user.id}}">{{user.name}}</option>
+            {% endfor %}
+        </select>
+
+        <select name="project_id" class="form-select mb-3">
+            {% for project in projects %}
+            <option value="{{project.id}}">{{project.name}}</option>
+            {% endfor %}
+        </select>
+
+        <button class="btn btn-success">Create Task</button>
+    </form>
+
+</div>
+
+{% endblock %}
